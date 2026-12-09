@@ -1,5 +1,7 @@
 # Au P'tit Bonheur — restaurant website
 
+![Screenshot](docs/screenshot.jpg)
+
 Website for a restaurant in Marignane (France): menu, opening hours, reviews, table booking, and an admin area where the owner edits everything without touching code.
 
 *Site d'un restaurant à Marignane : carte, horaires, avis, réservation en ligne et espace admin.*

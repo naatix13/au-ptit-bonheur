@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Au P'tit Bonheur — Restaurant à Marignane</title>
+<meta name="description" content="Restaurant Au P'tit Bonheur à Marignane : cuisine maison, carte, horaires, réservation en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav">
+  <a href="/" class="logo">Au P'tit Bonheur</a>
+  <nav>
+    <a href="/carte">La carte</a>
+    <a href="/histoire">Notre histoire</a>
+    <a href="/avis">Avis</a>
+    <a href="/infos">Horaires & accès</a>
+    <a href="/reserver" class="btn">Réserver</a>
+  </nav>
+</header>
+
+<section id="accueil" class="hero">
+  <div>
+    <p class="kicker">Restaurant · Marignane</p>
+    <h1 data-k="nom">Au P'tit Bonheur</h1>
+    <p data-k="slogan" class="lead"></p>
+    <a href="/carte" class="btn big">Voir la carte</a> <a href="/reserver" class="btn big">Réserver une table</a>
+  </div>
+</section>
+
+<main>
+  <section data-page="accueil" class="bandeau">
+    <div><span class="label">Aujourd'hui</span><strong id="aujourdhui"></strong></div>
+    <div><span class="label">Adresse</span><a href="/infos" data-k="adresse"></a></div>
+    <div><span class="label">Téléphone</span><a id="tel-accueil"></a></div>
+  </section>
+
+  <section data-page="accueil" id="bloc-jour" class="jour">
+    <p class="kicker">En ce moment</p>
+    <p data-k="platDuJour" class="jour-texte"></p>
+  </section>
+
+  <section data-page="accueil">
+    <h2>Nos incontournables</h2>
+    <div id="une" class="grid"></div>
+    <p class="suite"><a href="/carte" class="btn">Voir toute la carte</a></p>
+  </section>
+
+  <section data-page="accueil" class="alt">
+    <h2>Ils nous ont aimés</h2>
+    <p class="note-google"><span class="note"></span> sur Google</p>
+    <div id="avis-accueil" class="grid"></div>
+    <p class="suite"><a href="/avis" class="btn">Voir tous les avis</a></p>
+  </section>
+
+  <section id="carte">
+    <h2>La carte</h2>
+    <div id="menu"></div>
+  </section>
+
+  <section id="histoire" class="alt">
+    <h2>Notre histoire</h2>
+    <div data-k="histoire" class="histoire"></div>
+  </section>
+
+  <section id="avis">
+    <h2>Ils nous ont aimés</h2>
+    <p class="note-google"><span class="note"></span> sur Google · <a id="lien-google" target="_blank" rel="noopener">Voir tous les avis et en laisser un</a></p>
+    <div id="liste-avis" class="grid"></div>
+  </section>
+
+  <section id="infos" class="alt">
+    <h2>Horaires & accès</h2>
+    <div class="cols">
+      <table id="horaires"><thead><tr><th></th><th>Midi</th><th>Soir</th></tr></thead><tbody></tbody></table>
+      <div>
+        <p><strong>Adresse</strong><br><span data-k="adresse"></span></p>
+        <p><strong>Téléphone</strong><br><a id="tel"></a></p>
+        <p><strong>Email</strong><br><a id="mail"></a></p>
+        <p class="reseaux"></p>
+        <iframe id="carte-map" title="Plan d'accès" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserver">
+    <h2>Réserver une table</h2>
+    <form id="form-resa" class="form">
+      <label>Nom<input name="nom" required maxlength="80" autocomplete="name"></label>
+      <label>Téléphone<input name="tel" type="tel" required maxlength="30" autocomplete="tel"></label>
+      <label>Email (pour recevoir la confirmation)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+      <label>Personnes<input name="personnes" type="number" min="1" max="30" value="2" required></label>
+      <label>Date<input name="date" type="date" required></label>
+      <label>Heure<input name="heure" type="time" required></label>
+      <label class="full">Message (allergies, occasion…)<textarea name="message" maxlength="500" rows="3"></textarea></label>
+      <button class="btn big full">Envoyer la demande</button>
+      <p id="resa-msg" class="full" role="status"></p>
+    </form>
+    <p class="small">Votre demande sera confirmée par téléphone. Pour les groupes de plus de 30, appelez-nous.</p>
+  </section>
+</main>
+
+<footer><p class="reseaux"></p><span data-k="nom"></span> · <span data-k="adresse"></span> · <a href="/admin">Espace admin</a></footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const euro = (n) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+
+// une URL = une page : /carte, /histoire… n'affiche que sa section ; / n'affiche que l'accueil
+const page = location.pathname.replace(/\/$/, '').slice(1) || 'accueil';
+document.querySelectorAll('#accueil, main > section').forEach((s) => { s.hidden = s.id !== page && s.dataset.page !== page; });
+document.querySelectorAll('.nav nav a').forEach((a) => { if (a.getAttribute('href') === '/' + page) a.setAttribute('aria-current', 'page'); });
+const titre = document.querySelector(`#${page} h2`);
+if (titre) document.title = titre.textContent + " — Au P'tit Bonheur";
+
+fetch('/api/site').then((r) => r.json()).then((d) => {
+  const i = d.infos;
+  document.querySelectorAll('[data-k]').forEach((e) => { e.textContent = i[e.dataset.k] || ''; });
+  $('#tel').textContent = i.telephone; $('#tel').href = 'tel:' + i.telephone.replace(/\s/g, '');
+  $('#mail').textContent = i.email; $('#mail').href = 'mailto:' + i.email;
+  $('#carte-map').src = 'https://maps.google.com/maps?output=embed&q=' + encodeURIComponent(i.nom + ', ' + i.adresse);
+  document.querySelectorAll('.note').forEach((e) => { e.textContent = '★ ' + i.noteGoogle + '/5'; });
+  $('#lien-google').href = i.lienGoogle;
+
+  // réseaux : seulement les liens https renseignés dans l'admin
+  const reseaux = [['Facebook', i.facebook], ['TikTok', i.tiktok]].filter(([, u]) => /^https:\/\//.test(u || ''));
+  document.querySelectorAll('.reseaux').forEach((p) => {
+    if (!reseaux.length) return p.remove();
+    p.append(...reseaux.map(([nom, u]) => { const a = el('a', 'reseau', 'Suivez-nous sur ' + nom); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; }));
+  });
+
+  const platCard = (p) => {
+    const card = el('article', 'plat');
+    if (p.image) { const img = el('img'); img.src = p.image; img.alt = p.nom; img.loading = 'lazy'; card.append(img); }
+    const head = el('div', 'plat-head');
+    head.append(el('h4', '', p.nom), el('span', 'prix', euro(p.prix)));
+    card.append(head, el('p', '', p.description));
+    return card;
+  };
+  const avisCard = (a) => {
+    const card = el('blockquote', 'avis');
+    card.append(el('div', 'etoiles', '★'.repeat(a.note) + '☆'.repeat(5 - a.note)), el('p', '', a.texte), el('cite', '', a.auteur));
+    return card;
+  };
+
+  // carte groupée par catégorie, dans l'ordre d'apparition
+  const cats = [...new Set(d.plats.map((p) => p.categorie))];
+  for (const c of cats) {
+    $('#menu').append(el('h3', 'cat', c));
+    const g = el('div', 'grid');
+    g.append(...d.plats.filter((p) => p.categorie === c).map(platCard));
+    $('#menu').append(g);
+  }
+  $('#liste-avis').append(...d.avis.map(avisCard));
+
+  // accueil : horaires du jour, plat du jour, plats à la une (sinon les 3 premiers), 3 premiers avis
+  const jours = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  const h = d.horaires.find((x) => x.jour === jours[new Date().getDay()]);
+  const ouvert = h && [h.midi, h.soir].filter((x) => x && !/ferm/i.test(x));
+  $('#aujourdhui').textContent = !h ? '' : ouvert.length ? 'Ouvert · ' + ouvert.join(' et ') : 'Fermé aujourd\'hui';
+  $('#tel-accueil').textContent = i.telephone; $('#tel-accueil').href = $('#tel').href;
+  if (!i.platDuJour) $('#bloc-jour').remove();
+  $('#une').append(...(d.plats.some((p) => p.une) ? d.plats.filter((p) => p.une) : d.plats).slice(0, 3).map(platCard));
+  $('#avis-accueil').append(...d.avis.slice(0, 3).map(avisCard));
+
+  for (const h of d.horaires) {
+    const tr = el('tr');
+    tr.append(el('th', '', h.jour), el('td', '', h.midi), el('td', '', h.soir));
+    $('#horaires tbody').append(tr);
+  }
+});
+
+const form = $('#form-resa');
+form.date.min = new Date().toISOString().slice(0, 10);
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = $('#resa-msg');
+  const r = await fetch('/api/reservations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+  const j = await r.json();
+  msg.className = 'full ' + (r.ok ? 'ok' : 'err');
+  msg.textContent = r.ok ? 'Merci ! Votre demande a bien été envoyée, nous vous rappelons pour confirmer.' : j.error;
+  if (r.ok) form.reset();
+});
+</script>
+</body>
+</html>

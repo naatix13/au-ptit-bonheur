@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin — Au P'tit Bonheur</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: var(--bg-alt); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 1.5rem 16px 4rem; }
+  .tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .tabs button { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+  .tabs button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .panel { background: var(--card); border-radius: 14px; padding: 1.5rem; border: 1px solid var(--line); }
+  .panel[hidden] { display: none; }
+  .row { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: end; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .row textarea { grid-column: 1 / -1; }
+  .row .actions { display: flex; gap: .4rem; }
+  .ghost { background: none; color: var(--accent); border: 1px solid var(--accent); }
+  .danger { background: #b3261e; }
+  .resa { padding: 1rem 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+  .resa .who { flex: 1 1 260px; }
+  .badge { padding: .15rem .6rem; border-radius: 999px; font-size: .85rem; font-weight: 600; background: #fff3cd; }
+  .badge.confirmée { background: #d7f0d9; } .badge.refusée { background: #f8d7d5; }
+  #toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: .6rem 1.2rem; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #toast.show { opacity: 1; }
+  label { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; font-weight: 500; margin-bottom: .8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+    <h1 style="margin:0;font-size:1.6rem">Espace admin</h1>
+    <span><a href="/" target="_blank">Voir le site</a> · <a href="#" id="logout">Déconnexion</a></span>
+  </header>
+
+  <form id="login" class="panel" style="max-width:360px">
+    <label>Mot de passe<input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn">Se connecter</button>
+    <p id="login-err" class="err"></p>
+  </form>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button class="btn" role="tab" data-tab="resas">Réservations</button>
+      <button class="btn" role="tab" data-tab="plats">Plats</button>
+      <button class="btn" role="tab" data-tab="horaires">Horaires</button>
+      <button class="btn" role="tab" data-tab="avis">Avis</button>
+      <button class="btn" role="tab" data-tab="infos">Infos & histoire</button>
+      <button class="btn" role="tab" data-tab="notifs">Notifications</button>
+    </div>
+
+    <section class="panel" id="resas">
+      <label style="max-width:240px">Filtrer<select id="filtre"><option value="">À venir</option><option value="tout">Toutes</option><option value="en attente">En attente</option></select></label>
+      <div id="liste-resas"></div>
+    </section>
+
+    <section class="panel" id="plats">
+      <p class="small">Photo : choisissez une image sur l'ordinateur ou le téléphone, puis cliquez sur Enregistrer. Les catégories s'affichent dans l'ordre des plats.</p>
+      <div id="liste-plats"></div>
+      <button class="btn" id="add-plat" style="margin-top:1rem">+ Ajouter un plat</button>
+    </section>
+
+    <section class="panel" id="horaires">
+      <div id="liste-horaires"></div>
+      <button class="btn" id="save-horaires" style="margin-top:1rem">Enregistrer les horaires</button>
+    </section>
+
+    <section class="panel" id="avis">
+      <p class="small">Copiez ici vos meilleurs avis Google (auteur, note, texte).</p>
+      <div id="liste-avis"></div>
+      <button class="btn ghost" id="add-avis" style="margin-top:1rem">+ Ajouter un avis</button>
+      <button class="btn" id="save-avis" style="margin-top:1rem">Enregistrer les avis</button>
+    </section>
+
+    <section class="panel" id="infos">
+      <form id="form-infos"></form>
+    </section>
+
+    <section class="panel" id="notifs">
+      <form id="form-notifs" style="max-width:440px">
+        <label>Email du gérant (reçoit un mail à chaque nouvelle réservation)<input type="email" name="emailReservations" maxlength="120" placeholder="gerant@exemple.fr"></label>
+        <p class="small">Laisser vide pour ne recevoir aucun mail.</p>
+        <button class="btn">Enregistrer</button>
+        <button type="button" class="btn ghost" id="test-mail">Envoyer un mail de test</button>
+        <p id="mail-off" class="err" hidden>L'envoi de mails n'est pas encore configuré sur le serveur (BREVO_API_KEY et MAIL_FROM) : l'adresse est enregistrée mais aucun mail ne partira.</p>
+      </form>
+    </section>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const input = (name, value, props = {}) => el('label', {}, props.label || name, el(props.tag || 'input', { name, value: value ?? '', ...props.attrs }));
+let token = sessionStorage.getItem('token');
+let data;
+
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 2000); }
+
+async function call(method, url, body) {
+  const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: body && JSON.stringify(body) });
+  const j = await r.json();
+  if (r.status === 401) { logout(); throw new Error(j.error); }
+  if (!r.ok) { toast(j.error || 'Erreur'); throw new Error(j.error); }
+  return j;
+}
+
+function logout() { sessionStorage.removeItem('token'); token = null; $('#app').hidden = true; $('#login').hidden = false; }
+$('#logout').onclick = (e) => { e.preventDefault(); logout(); };
+
+$('#login').onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: e.target.password.value }) });
+  const j = await r.json();
+  if (!r.ok) return ($('#login-err').textContent = j.error);
+  token = j.token; sessionStorage.setItem('token', token); start();
+};
+
+document.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => showTab(b.dataset.tab));
+function showTab(id) {
+  document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === id));
+  document.querySelectorAll('#app .panel').forEach((p) => p.hidden = p.id !== id);
+}
+
+async function start() {
+  data = await call('GET', '/api/admin');
+  $('#login').hidden = true; $('#app').hidden = false;
+  renderResas(); renderPlats(); renderHoraires(); renderAvis(); renderInfos(); renderNotifs();
+  showTab('resas');
+}
+
+// ---- réservations ----
+$('#filtre').onchange = renderResas;
+function renderResas() {
+  const f = $('#filtre').value, today = new Date().toISOString().slice(0, 10);
+  const list = data.reservations
+    .filter((r) => f === 'tout' || (f ? r.statut === f : r.date >= today))
+    .sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));
+  const box = $('#liste-resas'); box.replaceChildren();
+  if (!list.length) box.append(el('p', { className: 'small', textContent: 'Aucune réservation.' }));
+  for (const r of list) {
+    const date = new Date(r.date + 'T00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+    const who = el('div', { className: 'who' },
+      el('strong', { textContent: `${date} à ${r.heure} — ${r.personnes} pers.` }), el('br'),
+      `${r.nom} · `, el('a', { href: 'tel:' + r.tel, textContent: r.tel }), r.email ? ` · ${r.email}` : '',
+      r.message ? el('div', { className: 'small', textContent: '« ' + r.message + ' »' }) : '',
+      r.statut === 'refusée' && r.motif ? el('div', { className: 'small err', textContent: 'Motif du refus : ' + r.motif }) : '');
+    const act = (label, cls, fn) => el('button', { className: 'btn ' + cls, textContent: label, onclick: fn });
+    const setStatut = (s) => async () => {
+      let motif;
+      if (s === 'refusée') {
+        motif = prompt('Motif du refus' + (r.email ? ' (envoyé au client par mail)' : '') + ' :', 'Nous sommes complets à cet horaire.');
+        if (motif === null) return; // annulé
+      }
+      const mail = s !== r.statut && r.email && data.mailActif;
+      data.reservations = await call('PUT', '/api/reservations/' + r.id, { statut: s, motif }); renderResas();
+      toast('Réservation ' + s + (mail ? ' — mail envoyé au client' : ''));
+    };
+    box.append(el('div', { className: 'resa' }, who, el('span', { className: 'badge ' + r.statut, textContent: r.statut }),
+      act('Confirmer', '', setStatut('confirmée')), act('Refuser', 'ghost', setStatut('refusée')),
+      act('Supprimer', 'danger', async () => { if (!confirm('Supprimer définitivement cette réservation ?')) return; data.reservations = await call('DELETE', '/api/reservations/' + r.id); renderResas(); })));
+  }
+}
+
+// ---- plats ----
+// réduit la photo à 1200 px max et la convertit en JPEG : pages légères et un seul format côté serveur
+async function toJpeg(file) {
+  const img = await createImageBitmap(file);
+  const k = Math.min(1, 1200 / Math.max(img.width, img.height));
+  const c = el('canvas', { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return new Promise((r) => c.toBlob(r, 'image/jpeg', 0.82));
+}
+
+function photoField(src) {
+  const hidden = el('input', { type: 'hidden', name: 'image', value: src || '' });
+  const preview = el('img', { alt: '', src: src || '', style: 'width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:var(--bg-alt)' });
+  const file = el('input', { type: 'file', accept: 'image/*' });
+  file.onchange = async () => {
+    if (!file.files[0]) return;
+    try {
+      const blob = await toJpeg(file.files[0]);
+      const r = await fetch('/api/upload', { method: 'POST', headers: { 'Content-Type': 'image/jpeg', Authorization: 'Bearer ' + token }, body: blob });
+      const j = await r.json();
+      if (!r.ok) return toast(j.error || 'Erreur');
+      hidden.value = preview.src = j.url;
+      toast('Photo prête : cliquez sur Enregistrer');
+    } catch { toast('Image illisible'); }
+  };
+  const remove = el('button', { type: 'button', className: 'btn ghost', textContent: 'Retirer la photo', onclick: () => { hidden.value = ''; preview.removeAttribute('src'); file.value = ''; } });
+  return el('div', { style: 'grid-column:1/-1;display:grid;grid-template-columns:minmax(0,240px) auto;gap:.5rem 1rem;align-items:center' },
+    preview, el('div', { style: 'display:flex;flex-direction:column;gap:.5rem;align-items:start' }, el('strong', { textContent: 'Photo' }), file, remove), hidden);
+}
+function platRow(p = {}) {
+  const row = el('form', { className: 'row' },
+    input('nom', p.nom, { label: 'Nom', attrs: { required: true } }),
+    input('categorie', p.categorie, { label: 'Catégorie', attrs: { required: true, placeholder: 'Entrées, Plats…' } }),
+    input('prix', p.prix, { label: 'Prix (€)', attrs: { type: 'number', step: '0.1', min: '0', required: true } }),
+    el('label', { style: 'flex-direction:row;align-items:center;gap:.5rem' }, el('input', { type: 'checkbox', name: 'une', checked: !!p.une }), "À la une sur l'accueil"),
+    photoField(p.image),
+    input('description', p.description, { label: 'Description', tag: 'textarea', attrs: { rows: 2 } }),
+    el('div', { className: 'actions' },
+      el('button', { className: 'btn', textContent: p.id ? 'Enregistrer' : 'Ajouter' }),
+      el('button', { type: 'button', className: 'btn danger', textContent: 'Supprimer', onclick: async () => {
+        if (!p.id) return row.remove();
+        if (!confirm(`Supprimer « ${p.nom} » ?`)) return;
+        data.plats = await call('DELETE', '/api/plats/' + p.id); renderPlats(); toast('Plat supprimé');
+      } })));
+  row.lastChild.previousSibling.style.gridColumn = '1 / -1'; // label de la description
+  row.onsubmit = async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(row));
+    data.plats = await call(p.id ? 'PUT' : 'POST', '/api/plats' + (p.id ? '/' + p.id : ''), body);
+    renderPlats(); toast('Plat enregistré');
+  };
+  return row;
+}
+function renderPlats() { $('#liste-plats').replaceChildren(...data.plats.map((p) => platRow(p))); }
+$('#add-plat').onclick = () => { const r = platRow(); $('#liste-plats').append(r); $('input', r).focus(); };
+
+// ---- horaires ----
+function renderHoraires() {
+  $('#liste-horaires').replaceChildren(...data.horaires.map((h) => el('div', { className: 'row' },
+    el('strong', { textContent: h.jour }), input('midi', h.midi, { label: 'Midi' }), input('soir', h.soir, { label: 'Soir' }))));
+}
+$('#save-horaires').onclick = async () => {
+  const rows = [...$('#liste-horaires').children];
+  data.horaires = await call('PUT', '/api/horaires', data.horaires.map((h, i) => ({ jour: h.jour, midi: $('[name=midi]', rows[i]).value, soir: $('[name=soir]', rows[i]).value })));
+  toast('Horaires enregistrés');
+};
+
+// ---- avis ----
+function avisRow(a = { note: 5 }) {
+  const row = el('div', { className: 'row' },
+    input('auteur', a.auteur, { label: 'Auteur' }),
+    input('note', a.note, { label: 'Note /5', attrs: { type: 'number', min: 1, max: 5 } }),
+    el('button', { type: 'button', className: 'btn danger', textContent: 'Retirer', onclick: () => row.remove() }),
+    input('texte', a.texte, { label: 'Texte', tag: 'textarea', attrs: { rows: 2 } }));
+  row.lastChild.style.gridColumn = '1 / -1';
+  return row;
+}
+function renderAvis() { $('#liste-avis').replaceChildren(...data.avis.map(avisRow)); }
+$('#add-avis').onclick = () => $('#liste-avis').append(avisRow());
+$('#save-avis').onclick = async () => {
+  const list = [...$('#liste-avis').children].map((r) => ({ auteur: $('[name=auteur]', r).value, note: $('[name=note]', r).value, texte: $('[name=texte]', r).value }));
+  data.avis = await call('PUT', '/api/avis', list); renderAvis(); toast('Avis enregistrés');
+};
+
+// ---- infos ----
+const LABELS = { platDuJour: "Plat du jour / formule du midi (affiché sur l'accueil, laisser vide pour masquer)", nom: 'Nom du restaurant', slogan: 'Slogan', adresse: 'Adresse', telephone: 'Téléphone', email: 'Email', histoire: 'Notre histoire', lienGoogle: 'Lien vers la fiche Google', facebook: 'Lien de la page Facebook (https://…, vide = masqué)', tiktok: 'Lien du compte TikTok (https://…, vide = masqué)', noteGoogle: 'Note Google (ex. 4.7)' };
+function renderInfos() {
+  const f = $('#form-infos');
+  f.replaceChildren(...Object.keys(LABELS).map((k) => input(k, data.infos[k], { label: LABELS[k], tag: k === 'histoire' || k === 'platDuJour' ? 'textarea' : 'input', attrs: k === 'histoire' ? { rows: 8 } : k === 'platDuJour' ? { rows: 3 } : {} })),
+    el('button', { className: 'btn', textContent: 'Enregistrer' }));
+  f.onsubmit = async (e) => { e.preventDefault(); data.infos = await call('PUT', '/api/infos', Object.fromEntries(new FormData(f))); toast('Infos enregistrées'); };
+}
+
+// ---- notifications ----
+function renderNotifs() {
+  const f = $('#form-notifs');
+  f.emailReservations.value = data.reglages?.emailReservations || '';
+  $('#mail-off').hidden = data.mailActif;
+  f.onsubmit = async (e) => { e.preventDefault(); data.reglages = await call('PUT', '/api/reglages', { emailReservations: f.emailReservations.value }); toast('Email enregistré'); };
+  $('#test-mail').onclick = async () => { await call('POST', '/api/reglages/test'); toast('Mail de test envoyé'); };
+}
+
+if (token) start().catch(logout);
+</script>
+</body>
+</html>

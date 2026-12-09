@@ -1,0 +1,133 @@
+{
+  "infos": {
+    "platDuJour": "Formule du midi à 16 € : entrée + plat ou plat + dessert.\nPlat du jour : demandez-nous !",
+    "nom": "Au P'tit Bonheur",
+    "slogan": "Cuisine maison & bonne humeur, au cœur de Marignane",
+    "adresse": "124 Av. Jean Jaurès, 13700 Marignane",
+    "telephone": "04 42 09 61 01",
+    "email": "auptitbonheur13700@gmail.com",
+    "histoire": "Au P'tit Bonheur, c'est d'abord une histoire de famille et de partage. Ici, tout est fait maison avec des produits frais et locaux, dans une ambiance simple et chaleureuse.\n\n(Remplacez ce texte depuis l'espace admin pour raconter votre histoire.)",
+    "lienGoogle": "https://www.google.com/maps/search/?api=1&query=Au+P%27tit+Bonheur+Marignane",
+    "noteGoogle": "4.7",
+    "facebook": "",
+    "tiktok": ""
+  },
+  "horaires": [
+    {
+      "jour": "Lundi",
+      "midi": "09:00 – 12:00",
+      "soir": "12:00 – 22:00"
+    },
+    {
+      "jour": "Mardi",
+      "midi": "09:00 – 12:00",
+      "soir": "12:00 – 22:00"
+    },
+    {
+      "jour": "Mercredi",
+      "midi": "09:00 – 12:00",
+      "soir": "12:00 – 22:00"
+    },
+    {
+      "jour": "Jeudi",
+      "midi": "09:00 – 12:00",
+      "soir": "12:00 – 22:00"
+    },
+    {
+      "jour": "Vendredi",
+      "midi": "09:00 – 12:00",
+      "soir": "12:00 – 22:00"
+    },
+    {
+      "jour": "Samedi",
+      "midi": "09:00 – 12:00",
+      "soir": "12:00 – 22:00"
+    },
+    {
+      "jour": "Dimanche",
+      "midi": "Fermé",
+      "soir": "Fermé"
+    }
+  ],
+  "plats": [
+    {
+      "id": "e1",
+      "categorie": "Entrées",
+      "nom": "Salade de chèvre chaud",
+      "description": "Toasts de chèvre, miel de Provence, noix et mesclun.",
+      "prix": 9.5,
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "e2",
+      "categorie": "Entrées",
+      "nom": "Soupe au pistou",
+      "description": "La recette provençale de saison.",
+      "prix": 8,
+      "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "p1",
+      "categorie": "Plats",
+      "nom": "Daube provençale",
+      "description": "Bœuf mijoté au vin rouge, pâtes fraîches.",
+      "prix": 18.5,
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=70&auto=format&fit=crop",
+      "une": true
+    },
+    {
+      "id": "p2",
+      "categorie": "Plats",
+      "nom": "Filet de loup",
+      "description": "Légumes du soleil et beurre citronné.",
+      "prix": 21,
+      "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&q=70&auto=format&fit=crop",
+      "une": true
+    },
+    {
+      "id": "p3",
+      "nom": "Risotto aux champignons",
+      "description": "Crémeux, parmesan affiné. Végétarien.",
+      "prix": 16,
+      "categorie": "Plats",
+      "image": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "d1",
+      "categorie": "Desserts",
+      "nom": "Tarte tropézienne maison",
+      "description": "Brioche, crème légère à la fleur d'oranger.",
+      "prix": 7.5,
+      "image": "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800&q=70&auto=format&fit=crop",
+      "une": true
+    },
+    {
+      "id": "d2",
+      "nom": "Moelleux au chocolat",
+      "description": "Cœur coulant, boule de glace vanille.",
+      "prix": 7,
+      "categorie": "Desserts",
+      "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    }
+  ],
+  "avis": [
+    {
+      "auteur": "Client A.",
+      "note": 5,
+      "texte": "Exemple d'avis : plats maison, accueil chaleureux."
+    },
+    {
+      "auteur": "Client B.",
+      "note": 5,
+      "texte": "Exemple d'avis : très bon rapport qualité-prix."
+    }
+  ],
+  "reservations": [],
+  "reglages": {
+    "emailReservations": "auptitbonheur13700@gmail.com"
+  }
+}

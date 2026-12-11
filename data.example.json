@@ -467,39 +467,14 @@
   ],
   "avis": [
     {
-      "auteur": "Salika  Chaudhry",
+      "auteur": "Client A.",
       "note": 5,
-      "texte": "Des plats copieux et excellent avec beaucoup de saveurs!!\nLe personnel super aimable qui nous ont fait découvrir et laisser goûter avant de commander, super patient et très gentils qui sont plusieurs fois venues voir si tout se passait bien.\nJe vous recommande fortement le Adana.\nTerrasse super mignonne bien aérée et grande."
+      "texte": "Exemple d'avis : plats maison, accueil chaleureux."
     },
     {
-      "auteur": "Misa ATO",
+      "auteur": "Client B.",
       "note": 5,
-      "texte": "Le hasard nous a mené jusqu’au P’tit bonheur. Un lieu inattendu , des plats délicieux, un accueil chaleureux. Pour sûr, nous reviendrons ! Bravo à toute l’équipe !"
-    },
-    {
-      "auteur": "Julia DIEU",
-      "note": 5,
-      "texte": "Cétait excellent ! Très bien accueilli avec deux spécialités et du pain ! c’était une première pour moi et je reviendrai ! Nous avons très bien mangé : manti / borek / mix grillades et aubergines ! Merci beaucoup, je recommande !!"
-    },
-    {
-      "auteur": "Céline D.",
-      "note": 5,
-      "texte": "Tout simplement excellent!\nTrès bons plats, tout est frais et cuisiné sur demande.... Merci aussi pour les conseils et les explications. Une vraie surprise et découverte! Merci beaucoup pour ce voyage!"
-    },
-    {
-      "auteur": "Inès Kaici",
-      "note": 5,
-      "texte": "Très belle découverte de ce restaurant qui au premier abord ne donne pas forcément envie d’y rentrer. On y retrouve une jolie terrasse pour manger et une grande salle pour y manger. La qualité de la viande est superbe, savoureuse et bien tendre. Le service est parfait. Je recommande fortement ce restaurant, les yeux fermés."
-    },
-    {
-      "auteur": "Sandrine JVE",
-      "note": 5,
-      "texte": "Une adresse à connaître absolument !!\nUn vrai écrin de saveur et de gentillesse.\nUn vrai régal des papilles 🤗🤗\nEt un très bon rapport qualité prix 🏆\nJe recommande à 💯 pour 💯"
-    },
-    {
-      "auteur": "Brundi Domitien",
-      "note": 5,
-      "texte": "J’ai découvert Au P’tit Bonheur grâce à des collègues qui y vont régulièrement, et je comprends pourquoi ! Les plats sont délicieux, copieux et à des prix très raisonnables. Le service est ultra rapide, parfait pour la pause déjeuner. Et le petit thé offert en fin de repas, c’est vraiment le p’tit bonheur en plus ! Une belle adresse à retenir."
+      "texte": "Exemple d'avis : très bon rapport qualité-prix."
     }
   ],
   "reservations": [],

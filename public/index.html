@@ -6,13 +6,35 @@
 <title>Au P'tit Bonheur — Restaurant à Marignane</title>
 <meta name="description" content="Restaurant Au P'tit Bonheur à Marignane : cuisine maison, carte, horaires, réservation en ligne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;500;600&family=Oswald:wght@700&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<!-- logo redessiné d'après le menu : cuillère et fourchette croisées, « EST. 2003 », nom entre deux doubles filets -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="couverts" viewBox="-50 -55 100 100">
+    <g transform="rotate(-35)"><ellipse cx="0" cy="-26" rx="10" ry="15"/><rect x="-3" y="-12" width="6" height="48" rx="3"/></g>
+    <g transform="rotate(35)"><rect x="-10.5" y="-46" width="3.6" height="18" rx="1.5"/><rect x="-4.9" y="-46" width="3.6" height="18" rx="1.5"/><rect x="1.3" y="-46" width="3.6" height="18" rx="1.5"/><rect x="6.9" y="-46" width="3.6" height="18" rx="1.5"/><path d="M-10.5 -30h21v5q0 8-7.5 10h-6q-7.5-2-7.5-10z"/><rect x="-3" y="-17" width="6" height="53" rx="3"/></g>
+  </symbol>
+  <symbol id="logo-complet" viewBox="0 0 400 240">
+    <g fill="none" stroke="currentColor" stroke-linecap="round">
+      <path stroke-width="5" d="M60 150A140 140 0 0 1 140.8 23.1M259.2 23.1A140 140 0 0 1 340 150"/>
+      <path stroke-width="2.5" d="M72 150A128 128 0 0 1 145.9 34M254.1 34A128 128 0 0 1 328 150"/>
+      <path stroke-width="3.5" d="M40 160H360M40 168H360M40 222H360M40 230H360"/>
+    </g>
+    <use href="#couverts" x="155" y="32" width="90" height="90" fill="currentColor"/>
+    <g fill="currentColor" text-anchor="middle">
+      <text x="122" y="138" font-family="'Roboto Slab', Georgia, serif" font-weight="700" font-size="22">EST.</text>
+      <text x="278" y="138" font-family="'Roboto Slab', Georgia, serif" font-weight="700" font-size="22">2003</text>
+      <text x="200" y="211" font-family="Oswald, 'Arial Narrow', sans-serif" font-weight="700" font-size="42" textLength="316" lengthAdjust="spacingAndGlyphs">AU P’TIT BONHEUR</text>
+    </g>
+  </symbol>
+</svg>
 <header class="nav">
-  <a href="/" class="logo">Au P'tit Bonheur</a>
-  <nav>
+  <a href="/" class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#couverts"/></svg>Au P'tit Bonheur</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">☰</button>
+  <nav id="menu-principal">
     <a href="/carte">La carte</a>
     <a href="/histoire">Notre histoire</a>
     <a href="/avis">Avis</a>
@@ -23,8 +45,8 @@
 
 <section id="accueil" class="hero">
   <div>
-    <p class="kicker">Restaurant · Marignane</p>
-    <h1 data-k="nom">Au P'tit Bonheur</h1>
+    <p class="kicker">Restaurant · Salon de thé · Brasserie · Marignane</p>
+    <h1 class="logo-hero"><svg role="img" aria-label="Au P'tit Bonheur, depuis 2003"><use href="#logo-complet"/></svg></h1>
     <p data-k="slogan" class="lead"></p>
     <a href="/carte" class="btn big">Voir la carte</a> <a href="/reserver" class="btn big">Réserver une table</a>
   </div>
@@ -57,6 +79,7 @@
 
   <section id="carte">
     <h2>La carte</h2>
+    <p class="small">Sur place ou à emporter · Les informations sur les allergènes sont disponibles sur simple demande.</p>
     <div id="menu"></div>
   </section>
 
@@ -98,7 +121,7 @@
       <button class="btn big full">Envoyer la demande</button>
       <p id="resa-msg" class="full" role="status"></p>
     </form>
-    <p class="small">Votre demande sera confirmée par téléphone. Pour les groupes de plus de 30, appelez-nous.</p>
+    <p class="small">Votre demande vous sera confirmée par mail ou par téléphone. Les informations sur les allergènes sont disponibles sur simple demande. Pour les groupes de plus de 30, appelez-nous.</p>
   </section>
 </main>
 
@@ -113,6 +136,17 @@ const euro = (n) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EU
 const page = location.pathname.replace(/\/$/, '').slice(1) || 'accueil';
 document.querySelectorAll('#accueil, main > section').forEach((s) => { s.hidden = s.id !== page && s.dataset.page !== page; });
 document.querySelectorAll('.nav nav a').forEach((a) => { if (a.getAttribute('href') === '/' + page) a.setAttribute('aria-current', 'page'); });
+// menu ☰ sur téléphone
+const menuBtn = $('.menu-btn');
+const setMenu = (ouvert) => {
+  $('.nav').classList.toggle('ouvert', ouvert);
+  menuBtn.setAttribute('aria-expanded', ouvert);
+  menuBtn.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+  menuBtn.textContent = ouvert ? '✕' : '☰';
+};
+menuBtn.onclick = () => setMenu(!$('.nav').classList.contains('ouvert'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
 const titre = document.querySelector(`#${page} h2`);
 if (titre) document.title = titre.textContent + " — Au P'tit Bonheur";
 
@@ -136,7 +170,7 @@ fetch('/api/site').then((r) => r.json()).then((d) => {
     const card = el('article', 'plat');
     if (p.image) { const img = el('img'); img.src = p.image; img.alt = p.nom; img.loading = 'lazy'; card.append(img); }
     const head = el('div', 'plat-head');
-    head.append(el('h4', '', p.nom), el('span', 'prix', euro(p.prix)));
+    head.append(el('h4', '', p.nom), el('span', 'prix', p.prix === 0 ? 'Offert' : euro(p.prix)));
     card.append(head, el('p', '', p.description));
     return card;
   };

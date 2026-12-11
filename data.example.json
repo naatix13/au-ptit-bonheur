@@ -1,12 +1,12 @@
 {
   "infos": {
-    "platDuJour": "Formule du midi à 16 € : entrée + plat ou plat + dessert.\nPlat du jour : demandez-nous !",
+    "platDuJour": "Plat du jour à 11 €, servi avec riz et salade.\nLe vendredi : dorade ou bar.\nSur place ou à emporter.",
     "nom": "Au P'tit Bonheur",
-    "slogan": "Cuisine maison & bonne humeur, au cœur de Marignane",
+    "slogan": "Spécialités turques, kurdes, arméniennes et grecques depuis 2003",
     "adresse": "124 Av. Jean Jaurès, 13700 Marignane",
     "telephone": "04 42 09 61 01",
     "email": "auptitbonheur13700@gmail.com",
-    "histoire": "Au P'tit Bonheur, c'est d'abord une histoire de famille et de partage. Ici, tout est fait maison avec des produits frais et locaux, dans une ambiance simple et chaleureuse.\n\n(Remplacez ce texte depuis l'espace admin pour raconter votre histoire.)",
+    "histoire": "Tout commence en 2003. Burhan quitte la maçonnerie pour reprendre une petite boulangerie à l'allure modeste, en plein centre-ville de Marignane. Avec son épouse, il la transforme en restaurant : un lieu chaleureux, ouvert à tous, où l'on vient de toute la ville.\n\nVingt ans plus tard, Au P'tit Bonheur est devenu une adresse connue de tous les Marignanais. Burhan et sa femme sont toujours aux fourneaux et servent une cuisine traditionnelle anatolienne, qui mêle recettes turques, kurdes, arméniennes et grecques.\n\nNotre spécialité, ce sont les grillades. Mais vous trouverez aussi chez nous des mezzés, des soupes, des döners et des moussakas, à déguster sur place ou à emporter. Et le thé est offert en fin de repas.\n\nLe restaurant compte trois salles, dont une terrasse intérieure ombragée, et peut accueillir jusqu'à cent personnes : de quoi organiser repas de famille, mini-concerts et soirées à thème. Et pour un repas plus intime, réservez la salle rouge : une ambiance orientale, décorée de paysages turcs et de tapisseries kurdes.\n\nRestaurant, salon de thé et brasserie, Au P'tit Bonheur vous accueille comme à la maison.\n\n(Notre histoire a été racontée pour nos 20 ans dans le magazine municipal « Marignane Entre Nous », n° 69, octobre-décembre 2023.)",
     "lienGoogle": "https://www.google.com/maps/search/?api=1&query=Au+P%27tit+Bonheur+Marignane",
     "noteGoogle": "4.7",
     "facebook": "",
@@ -51,79 +51,455 @@
   ],
   "plats": [
     {
-      "id": "e1",
-      "categorie": "Entrées",
-      "nom": "Salade de chèvre chaud",
-      "description": "Toasts de chèvre, miel de Provence, noix et mesclun.",
-      "prix": 9.5,
-      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=70&auto=format&fit=crop",
+      "id": "m1",
+      "categorie": "Pour commencer",
+      "nom": "Soupe",
+      "description": "Aux lentilles rouges ou aux tripes.",
+      "prix": 6,
+      "image": "https://images.unsplash.com/photo-1605909388460-74ec8b204127?w=800&q=70&auto=format&fit=crop",
       "une": false
     },
     {
-      "id": "e2",
-      "categorie": "Entrées",
-      "nom": "Soupe au pistou",
-      "description": "La recette provençale de saison.",
-      "prix": 8,
-      "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=70&auto=format&fit=crop",
-      "une": false
-    },
-    {
-      "id": "p1",
-      "categorie": "Plats",
-      "nom": "Daube provençale",
-      "description": "Bœuf mijoté au vin rouge, pâtes fraîches.",
-      "prix": 18.5,
-      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=70&auto=format&fit=crop",
-      "une": true
-    },
-    {
-      "id": "p2",
-      "categorie": "Plats",
-      "nom": "Filet de loup",
-      "description": "Légumes du soleil et beurre citronné.",
-      "prix": 21,
-      "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&q=70&auto=format&fit=crop",
-      "une": true
-    },
-    {
-      "id": "p3",
-      "nom": "Risotto aux champignons",
-      "description": "Crémeux, parmesan affiné. Végétarien.",
-      "prix": 16,
-      "categorie": "Plats",
-      "image": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&q=70&auto=format&fit=crop",
-      "une": false
-    },
-    {
-      "id": "d1",
-      "categorie": "Desserts",
-      "nom": "Tarte tropézienne maison",
-      "description": "Brioche, crème légère à la fleur d'oranger.",
-      "prix": 7.5,
-      "image": "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800&q=70&auto=format&fit=crop",
-      "une": true
-    },
-    {
-      "id": "d2",
-      "nom": "Moelleux au chocolat",
-      "description": "Cœur coulant, boule de glace vanille.",
+      "id": "m2",
+      "categorie": "Pour commencer",
+      "nom": "Petit déjeuner",
+      "description": "2 œufs, concombre, miel, olives noires, beurre.",
       "prix": 7,
-      "categorie": "Desserts",
-      "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=70&auto=format&fit=crop",
+      "image": "https://images.unsplash.com/photo-1661685452870-e89b6e8c14fa?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m3",
+      "categorie": "Pour commencer",
+      "nom": "Cacık",
+      "description": "Yaourt, concombre, ail.",
+      "prix": 3,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m4",
+      "categorie": "Pour commencer",
+      "nom": "Sandwich",
+      "description": "Agneau, köfte, poulet, steak de bœuf ou kebab.",
+      "prix": 6.5,
+      "image": "https://images.unsplash.com/photo-1773620494884-940e0db95e46?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m5",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Plat du jour",
+      "description": "Demandez-nous le plat du moment !",
+      "prix": 11,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m6",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Sigara börek",
+      "description": "Chaussons de fromage persillé.",
+      "prix": 5,
+      "image": "https://images.unsplash.com/photo-1617806501736-fc7cab7c05bf?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m7",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Salade Au P'tit Bonheur Océane",
+      "description": "Au thon.",
+      "prix": 11,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m8",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Salade Au P'tit Bonheur Terre",
+      "description": "Poulet, köfte ou agneau.",
+      "prix": 14,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m9",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Menemen / omelette garnie",
+      "description": "Tomate, oignon, poivrons, œufs.",
+      "prix": 10,
+      "image": "https://images.unsplash.com/photo-1582492710145-d723e0a219f8?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m10",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Döner kebab assiette",
+      "description": "",
+      "prix": 13,
+      "image": "https://images.unsplash.com/photo-1699728088614-7d1d4277414b?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m11",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Mix grill",
+      "description": "Poulet, agneau, viande köfte.",
+      "prix": 15,
+      "image": "https://images.unsplash.com/photo-1771285119318-b342c3ecc51c?w=800&q=70&auto=format&fit=crop",
+      "une": true
+    },
+    {
+      "id": "m12",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Brochettes de poulet",
+      "description": "",
+      "prix": 14,
+      "image": "https://images.unsplash.com/photo-1779086646395-00668466d0d0?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m13",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Brochettes d'agneau",
+      "description": "",
+      "prix": 14,
+      "image": "https://images.unsplash.com/photo-1605908580297-f3e1c02e64ff?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m14",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Côtelettes d'agneau",
+      "description": "",
+      "prix": 15,
+      "image": "https://images.unsplash.com/photo-1692106914421-e04e1066bd62?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m15",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Saç tava",
+      "description": "Agneau et poivrons.",
+      "prix": 15,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m16",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "İskender",
+      "description": "Viande döner, sauce tomate, pain.",
+      "prix": 14,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m17",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Mantı",
+      "description": "Raviolis en sauce.",
+      "prix": 12,
+      "image": "https://images.unsplash.com/photo-1616895427217-5318221a3e79?w=800&q=70&auto=format&fit=crop",
+      "une": true
+    },
+    {
+      "id": "m18",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Köfte",
+      "description": "Boulettes de viande hachée.",
+      "prix": 13,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m19",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Adana",
+      "description": "Brochettes de viande hachée.",
+      "prix": 14,
+      "image": "https://images.unsplash.com/photo-1644364935906-792b2245a2c0?w=800&q=70&auto=format&fit=crop",
+      "une": true
+    },
+    {
+      "id": "m20",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Ailes de poulet",
+      "description": "",
+      "prix": 13,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m21",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Köfte au fromage",
+      "description": "Fromage râpé.",
+      "prix": 14,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m22",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Beyti kebab",
+      "description": "",
+      "prix": 15,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m23",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Dorade ou bar",
+      "description": "Uniquement le vendredi.",
+      "prix": 17,
+      "image": "https://images.unsplash.com/photo-1665401015549-712c0dc5ef85?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m24",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Aubergines kebab",
+      "description": "Poulet, köfte ou agneau.",
+      "prix": 15,
+      "image": "https://images.unsplash.com/photo-1782878906030-a1c4b89aefab?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m25",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Boulettes de viande sauce İskender",
+      "description": "",
+      "prix": 15,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m26",
+      "categorie": "Nos plats (riz et salade)",
+      "nom": "Çökertme",
+      "description": "Pommes de terre, viande au choix, sauce tomate et yaourt.",
+      "prix": 15,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m27",
+      "categorie": "Desserts maison",
+      "nom": "Mousse au chocolat, riz au lait ou gâteau au miel",
+      "description": "",
+      "prix": 4,
+      "image": "https://images.unsplash.com/photo-1606728099646-68d5a0a4d423?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m28",
+      "categorie": "Desserts maison",
+      "nom": "Künefe",
+      "description": "Fromage, mozzarella, cheveux d’ange.",
+      "prix": 6,
+      "image": "https://images.unsplash.com/photo-1567244394476-cd3a920b65bb?w=800&q=70&auto=format&fit=crop",
+      "une": false
+    },
+    {
+      "id": "m29",
+      "categorie": "Desserts maison",
+      "nom": "Glace 2 boules",
+      "description": "",
+      "prix": 4,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m30",
+      "categorie": "Desserts maison",
+      "nom": "Glace 3 boules",
+      "description": "",
+      "prix": 5,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m31",
+      "categorie": "Boissons",
+      "nom": "Sodas",
+      "description": "Coca, Fanta, Oasis, Orangina, Lipton, Sprite, Perrier.",
+      "prix": 2,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m32",
+      "categorie": "Boissons",
+      "nom": "Eau minérale Evian 1 L",
+      "description": "",
+      "prix": 2.5,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m33",
+      "categorie": "Boissons",
+      "nom": "San Pellegrino 1 L",
+      "description": "",
+      "prix": 4,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m34",
+      "categorie": "Boissons",
+      "nom": "Bière pression 25 cl",
+      "description": "",
+      "prix": 3,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m35",
+      "categorie": "Boissons",
+      "nom": "Bière Heineken bouteille 25 cl",
+      "description": "",
+      "prix": 2.5,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m36",
+      "categorie": "Boissons",
+      "nom": "Get 27",
+      "description": "",
+      "prix": 3,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m37",
+      "categorie": "Boissons",
+      "nom": "Whisky 2 cl",
+      "description": "",
+      "prix": 3.5,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m38",
+      "categorie": "Boissons",
+      "nom": "Pastis 51 ou Ricard",
+      "description": "",
+      "prix": 3,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m39",
+      "categorie": "Boissons",
+      "nom": "Rakı turc",
+      "description": "",
+      "prix": 4,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m40",
+      "categorie": "Boissons",
+      "nom": "Martini rouge ou blanc",
+      "description": "",
+      "prix": 3,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m41",
+      "categorie": "Boissons",
+      "nom": "Vin bouteille 75 cl",
+      "description": "",
+      "prix": 15,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m42",
+      "categorie": "Boissons",
+      "nom": "Vin blanc, rosé ou rouge au verre",
+      "description": "",
+      "prix": 2.5,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m43",
+      "categorie": "Boissons",
+      "nom": "Vin pichet 25 cl",
+      "description": "",
+      "prix": 5,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m44",
+      "categorie": "Boissons",
+      "nom": "Vin pichet 50 cl",
+      "description": "",
+      "prix": 8,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m45",
+      "categorie": "Boissons",
+      "nom": "Café",
+      "description": "",
+      "prix": 1.5,
+      "image": "",
+      "une": false
+    },
+    {
+      "id": "m46",
+      "categorie": "Boissons",
+      "nom": "Thé",
+      "description": "",
+      "prix": 0,
+      "image": "https://images.unsplash.com/photo-1780145968658-beedcf9e8119?w=800&q=70&auto=format&fit=crop",
       "une": false
     }
   ],
   "avis": [
     {
-      "auteur": "Client A.",
+      "auteur": "Salika  Chaudhry",
       "note": 5,
-      "texte": "Exemple d'avis : plats maison, accueil chaleureux."
+      "texte": "Des plats copieux et excellent avec beaucoup de saveurs!!\nLe personnel super aimable qui nous ont fait découvrir et laisser goûter avant de commander, super patient et très gentils qui sont plusieurs fois venues voir si tout se passait bien.\nJe vous recommande fortement le Adana.\nTerrasse super mignonne bien aérée et grande."
     },
     {
-      "auteur": "Client B.",
+      "auteur": "Misa ATO",
       "note": 5,
-      "texte": "Exemple d'avis : très bon rapport qualité-prix."
+      "texte": "Le hasard nous a mené jusqu’au P’tit bonheur. Un lieu inattendu , des plats délicieux, un accueil chaleureux. Pour sûr, nous reviendrons ! Bravo à toute l’équipe !"
+    },
+    {
+      "auteur": "Julia DIEU",
+      "note": 5,
+      "texte": "Cétait excellent ! Très bien accueilli avec deux spécialités et du pain ! c’était une première pour moi et je reviendrai ! Nous avons très bien mangé : manti / borek / mix grillades et aubergines ! Merci beaucoup, je recommande !!"
+    },
+    {
+      "auteur": "Céline D.",
+      "note": 5,
+      "texte": "Tout simplement excellent!\nTrès bons plats, tout est frais et cuisiné sur demande.... Merci aussi pour les conseils et les explications. Une vraie surprise et découverte! Merci beaucoup pour ce voyage!"
+    },
+    {
+      "auteur": "Inès Kaici",
+      "note": 5,
+      "texte": "Très belle découverte de ce restaurant qui au premier abord ne donne pas forcément envie d’y rentrer. On y retrouve une jolie terrasse pour manger et une grande salle pour y manger. La qualité de la viande est superbe, savoureuse et bien tendre. Le service est parfait. Je recommande fortement ce restaurant, les yeux fermés."
+    },
+    {
+      "auteur": "Sandrine JVE",
+      "note": 5,
+      "texte": "Une adresse à connaître absolument !!\nUn vrai écrin de saveur et de gentillesse.\nUn vrai régal des papilles 🤗🤗\nEt un très bon rapport qualité prix 🏆\nJe recommande à 💯 pour 💯"
+    },
+    {
+      "auteur": "Brundi Domitien",
+      "note": 5,
+      "texte": "J’ai découvert Au P’tit Bonheur grâce à des collègues qui y vont régulièrement, et je comprends pourquoi ! Les plats sont délicieux, copieux et à des prix très raisonnables. Le service est ultra rapide, parfait pour la pause déjeuner. Et le petit thé offert en fin de repas, c’est vraiment le p’tit bonheur en plus ! Une belle adresse à retenir."
     }
   ],
   "reservations": [],
